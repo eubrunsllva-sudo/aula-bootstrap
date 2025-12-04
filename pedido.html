@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Pedido Boompãozinho</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h2 id="produtoNome">Pedido</h2>
+
+<form>
+  <label>Quantidade</label><br>
+  <input type="number" min="1" required><br><br>
+
+  <label>Telefone</label><br>
+  <input type="tel" required><br><br>
+
+  <label>Endereço</label><br>
+  <input type="text" required><br><br>
+
+  <label>Forma de pagamento</label><br>
+  <select required>
+    <option>Pix</option>
+    <option>Cartão</option>
+    <option>Dinheiro</option>
+  </select><br><br>
+
+  <button type="submit">Finalizar Pedido</button>
+</form>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const produto = params.get('produto');
+  document.getElementById('produtoNome').innerText = produto;
+</script>
+
+</body>
+</html>
